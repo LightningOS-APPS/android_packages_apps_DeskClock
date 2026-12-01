@@ -146,7 +146,6 @@ public class DeskClock extends BaseActivity
         Changelog.maybeShowAfterUpdate(this);
 
         setContentView(R.layout.desk_clock);
-        FrostedGlass.applyIfOn(this); // LightningOS
         mSnackbarAnchor = findViewById(R.id.content);
 
         checkPermissions();
@@ -290,10 +289,6 @@ public class DeskClock extends BaseActivity
     @Override
     protected void onResume() {
         super.onResume();
-        // LightningOS: pick up the frosted glass switch after coming back from Settings
-        if (FrostedGlass.recreateIfChanged(this)) {
-            return;
-        }
 
         final Intent intent = getIntent();
         if (intent != null) {

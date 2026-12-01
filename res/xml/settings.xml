@@ -208,13 +208,6 @@
             app:iconSpaceReserved="false"  />
     </PreferenceCategory>
 
-    <!-- LightningOS: frosted glass (stored by FrostedGlass, not here) -->
-    <SwitchPreferenceCompat
-        android:key="lightning_frosted_glass"
-        android:persistent="false"
-        android:summary="@string/frosted_glass_summary"
-        android:title="@string/frosted_glass" />
-
     <Preference
         android:key="whats_new"
         android:title="@string/cl_whats_new" />
