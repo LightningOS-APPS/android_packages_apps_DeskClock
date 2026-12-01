@@ -73,3 +73,6 @@ This project is not affiliated with or endorsed by Google or LineageOS.
 
 The app's code is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), like the original DeskClock.
 Google Sans is licensed under the SIL Open Font License 1.1; see [`GOOGLE_SANS_OFL.txt`](GOOGLE_SANS_OFL.txt).
+
+**Frosted glass** (Settings → Frosted glass)
+- A blurred, slowly drifting backdrop in your wallpaper colours behind translucent, frosted cards and screens. Remembered

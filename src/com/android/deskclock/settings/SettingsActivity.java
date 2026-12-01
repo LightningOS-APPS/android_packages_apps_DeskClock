@@ -79,6 +79,7 @@ public final class SettingsActivity extends ToolbarBaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        com.android.deskclock.FrostedGlass.applyIfOn(this); // LightningOS
 
         // Create the prefs fragment in code to ensure it's created before PreferenceDialogFragment
         if (savedInstanceState == null) {
@@ -97,6 +98,17 @@ public final class SettingsActivity extends ToolbarBaseActivity {
         public void onCreatePreferences(Bundle bundle, String rootKey) {
             getPreferenceManager().setStorageDeviceProtected();
             addPreferencesFromResource(R.xml.settings);
+            // LightningOS: frosted glass
+            final androidx.preference.SwitchPreferenceCompat glass =
+                    findPreference("lightning_frosted_glass");
+            if (glass != null) {
+                glass.setChecked(com.android.deskclock.FrostedGlass.isOn(requireContext()));
+                glass.setOnPreferenceChangeListener((pref, value) -> {
+                    com.android.deskclock.FrostedGlass.save(requireContext(), (Boolean) value);
+                    requireActivity().recreate();
+                    return true;
+                });
+            }
             final androidx.preference.Preference whatsNew = findPreference("whats_new");
             if (whatsNew != null) {
                 whatsNew.setOnPreferenceClickListener(p -> {
